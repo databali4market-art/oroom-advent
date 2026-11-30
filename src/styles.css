@@ -376,3 +376,8 @@ input[type=email] { width: 100%; padding: 12px 14px; border-radius: 12px; border
 button { -webkit-appearance: none; appearance: none; }
 .tile-tick, .tile-lock, .pass-ic { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
 .tile-tick svg, .tile-lock svg, .pass-ic svg { display: block; }
+
+.or { display: flex; align-items: center; gap: 12px; color: rgba(217,198,187,.6); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
+.or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.login-sent { display: grid; justify-items: center; text-align: center; gap: 10px; color: var(--yellow); padding: 6px 0; }
+.login-sent .w-text { color: var(--soft); } .login-sent b { color: var(--cream); }

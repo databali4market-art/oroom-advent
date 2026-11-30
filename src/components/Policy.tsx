@@ -17,13 +17,13 @@ export function Policy() {
 
         <h2>II. Jaké údaje zpracováváme</h2>
         <ul>
-          <li><b>Údaje z přihlášení přes Google:</b> e-mailová adresa, jméno z účtu Google a technický identifikátor uživatele. Heslo ani jiné údaje z Google účtu nezískáváme.</li>
+          <li><b>Údaje z přihlášení:</b> e-mailová adresa a technický identifikátor uživatele, při přihlášení přes Google i jméno z vašeho účtu Google. Přihlásit se lze také odkazem zaslaným na e-mail, v tom případě ukládáme jen e-mail. Heslo ani jiné údaje z Google účtu nezískáváme.</li>
           <li><b>Postup v kalendáři:</b> která okénka jste otevřeli a kdy.</li>
           <li><b>Souhlas s novinkami:</b> zda jste souhlas udělili nebo odvolali, datum a znění souhlasu.</li>
           <li><b>Technické údaje</b> (např. IP adresa) zaznamenává poskytovatel hostingu při návštěvě webu.</li>
           <li><b>Souhrnné statistiky návštěvnosti</b> (otevřená okénka, dokončené kvízy, kliknutí na tlačítka), pouze pokud k tomu dáte souhlas s cookies.</li>
         </ul>
-        <p><b>Neukládáme:</b> odpovědi z kvízů a her. Zůstávají jen ve vašem zařízení a nikam se neodesílají ani nepředávají reklamním systémům. Kalendář nevyžaduje žádnou platbu ani registraci kromě přihlášení přes Google.</p>
+        <p><b>Neukládáme:</b> odpovědi z kvízů a her. Zůstávají jen ve vašem zařízení a nikam se neodesílají ani nepředávají reklamním systémům. Kalendář nevyžaduje žádnou platbu ani registraci kromě přihlášení (přes Google nebo odkazem v e-mailu).</p>
 
         <h2>III. Účely a právní základy</h2>
         <ul>
@@ -33,7 +33,7 @@ export function Policy() {
         </ul>
 
         <h2>IV. Komu údaje předáváme</h2>
-        <p>Údaje zpracovává společnost Google (Firebase Authentication, Cloud Firestore, Firebase Hosting a po vašem souhlasu Google Analytics) jako náš zpracovatel. Může jít o předání údajů mimo EU, které je zajištěno standardními smluvními doložkami nebo rozhodnutím o odpovídající ochraně. Pokud jste udělili souhlas s novinkami, může váš e-mail zpracovávat též poskytovatel nástroje pro rozesílku newsletteru. Údaje dále neprodáváme ani nepředáváme.</p>
+        <p>Údaje zpracovává společnost Google (Firebase Authentication včetně rozeslání přihlašovacích e-mailů, Cloud Firestore, Firebase Hosting a po vašem souhlasu Google Analytics) jako náš zpracovatel. Může jít o předání údajů mimo EU, které je zajištěno standardními smluvními doložkami nebo rozhodnutím o odpovídající ochraně. Pokud jste udělili souhlas s novinkami, může váš e-mail zpracovávat též poskytovatel nástroje pro rozesílku newsletteru. Údaje dále neprodáváme ani nepředáváme.</p>
 
         <h2>V. Jak dlouho údaje uchováváme</h2>
         <ul>

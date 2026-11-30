@@ -54,6 +54,7 @@ export default function App() {
   const [progress, setProgress] = useState<Progress>({ opened: {}, newsletter: false });
   const [login, setLogin] = useState<{ reason?: string; pendingDay?: number } | null>(null);
   const [mine, setMine] = useState(false);
+  const [confirmLink, setConfirmLink] = useState(false);
   const [view, setView] = useState<View | null>(null);
   const [opening, setOpening] = useState<number | null>(null);
   const [toast, setToast] = useState('');
@@ -63,7 +64,7 @@ export default function App() {
   useEffect(() => { const id = setInterval(() => setNow(clock()), 1000); return () => clearInterval(id); }, []);
   useEffect(() => {
     let off: (() => void) | undefined;
-    backend.watch((u) => { setUser(u); setAuthReady(true); }).then((f) => { off = f; });
+    backend.watch((u) => { setUser(u); setAuthReady(true); if (!u && backend.emailLinkNeedsEmail()) setConfirmLink(true); }).then((f) => { off = f; });
     return () => off?.();
   }, []);
   useEffect(() => {
@@ -279,6 +280,7 @@ export default function App() {
           )}
         </Sheet>
       )}
+      {confirmLink && !user && <LoginDialog confirmLink onClose={() => setConfirmLink(false)} onSignedIn={() => { setConfirmLink(false); notify('Jste přihlášeni. Hezký advent!'); }} />}
       {login && <LoginDialog reason={login.reason} onClose={() => setLogin(null)} onSignedIn={() => { const d = login.pendingDay; setLogin(d ? { pendingDay: d } : null); notify('Jste přihlášeni. Hezký advent!'); }} />}
       {mine && user && (
         <MyWindows user={user} opened={openedList} newsletter={progress.newsletter} onClose={() => setMine(false)}

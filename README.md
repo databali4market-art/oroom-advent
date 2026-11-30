@@ -1,7 +1,7 @@
 # Adventní kalendář 2026 – OROOM Brno
 
 Statický web (Vite + React + TypeScript): 24 okének, která se odemykají každý den o půlnoci (Europe/Prague).
-Přihlášení jen přes Google (Firebase Authentication), data (otevřená okénka, souhlas s newsletterem) ve Firestore, stejně jako u ostatních kalendářů. Odpovědi z kvízů a her se neukládají.
+Přihlášení přes Google nebo odkazem v e-mailu bez hesla (Firebase Authentication), data (otevřená okénka, souhlas s newsletterem) ve Firestore, stejně jako u ostatních kalendářů. Odpovědi z kvízů a her se neukládají.
 Vzhled vychází z www.brno.oroom.cz.
 
 ## Co kde je
@@ -47,7 +47,7 @@ npm run build    # výstup v dist/
 
 ## Nastavení Firebase (projekt oroom-advent)
 
-1. **Authentication** → Get started → Google → Enable. V *Settings → Authorized domains* přidat doménu kalendáře. Na stránce souhlasu Googlu nastavit název „OROOM Brno“.
+1. **Authentication** → Get started → Google → Enable. Dále **Add new provider → Email/Password** a zapnout **Email link (passwordless sign-in)** (přihlášení odkazem v e-mailu). V *Settings → Authorized domains* přidat doménu kalendáře. Na stránce souhlasu Googlu nastavit název „OROOM Brno“.
 2. **Firestore Database** → Create database → `eur3 (europe-west)` → production mode.
 3. **Hosting** → Get started.
 4. **Správci**: Google e-mail do `ADMIN_EMAILS` v `src/config.ts` **a** do `isAdmin()` ve `firestore.rules` (zatím `databali4market@gmail.com`).

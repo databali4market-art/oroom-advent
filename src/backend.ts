@@ -8,6 +8,7 @@ import { FIREBASE, NEWSLETTER_CONSENT, firebaseEnabled } from './config';
 import type { Progress, User } from './types';
 
 const NEWSLETTER_KEY = 'oroom-newsletter-optin';
+const LINK_EMAIL_KEY = 'oroom-link-email';
 const LOCAL_USER = 'oroom-local-user';
 const localKey = (uid: string, preview: boolean) => `oroom-progress-${preview ? 'nahled' : 'live'}-${uid}`;
 
@@ -17,6 +18,11 @@ export interface Backend {
   signInGoogle(newsletter: boolean): Promise<void>;
   /** jen ukázkový režim bez Firebase */
   signInEmail(email: string, newsletter: boolean): Promise<void>;
+  /** pošle přihlašovací odkaz do e-mailu (Firebase: přihlášení odkazem bez hesla) */
+  sendEmailLink(email: string, newsletter: boolean): Promise<void>;
+  /** uživatel přišel z odkazu v e-mailu, ale e-mail neznáme (otevřel ho na jiném zařízení) – je potřeba ho zadat */
+  emailLinkNeedsEmail(): boolean;
+  completeEmailLink(email: string): Promise<void>;
   signOut(): Promise<void>;
   load(u: User, preview: boolean): Promise<Progress>;
   markOpened(u: User, day: number, preview: boolean): Promise<void>;
@@ -47,6 +53,9 @@ function localBackend(): Backend {
       const p = getP(u, false); p.newsletter = p.newsletter || newsletter; setP(u, false, p);
       listener?.(u);
     },
+    async sendEmailLink(email, newsletter) { await this.signInEmail(email, newsletter); },
+    emailLinkNeedsEmail() { return false; },
+    async completeEmailLink() { /* ukázkový režim */ },
     async signOut() { try { localStorage.removeItem(LOCAL_USER); } catch { /* */ } listener?.(null); },
     async load(u, preview) { return getP(u, preview); },
     async markOpened(u, day, preview) { const p = getP(u, preview); p.opened[day] ||= new Date().toISOString(); setP(u, preview, p); },
@@ -84,12 +93,31 @@ function firebaseBackend(): Backend {
     if (!snap.exists()) await fs.setDoc(ref, { email: u.email, name: u.name, newsletter: false, createdAt: now, lastSeenAt: now, opened: {}, ...consent });
     else await fs.updateDoc(ref, { email: u.email, name: u.name, lastSeenAt: now, ...consent });
   }
+  let linkNeedsEmail = false;
+  async function finishLink(email: string) {
+    const { a, auth } = await sdk;
+    const res = await auth.signInWithEmailLink(a, email, location.href);
+    await ensureProfile(toUser(res.user), pendingNewsletter());
+    try { localStorage.removeItem(LINK_EMAIL_KEY); } catch { /* */ }
+    linkNeedsEmail = false;
+    // z adresy zmizí přihlašovací parametry (oobCode apod.)
+    const url = new URL(location.href);
+    ['apiKey', 'oobCode', 'mode', 'lang', 'continueUrl'].forEach((k) => url.searchParams.delete(k));
+    history.replaceState(null, '', url);
+  }
   const pendingNewsletter = () => { try { return localStorage.getItem(NEWSLETTER_KEY) === '1'; } catch { return false; } };
 
   return {
     mode: 'firebase',
     async watch(cb) {
       const { a, auth } = await sdk;
+      // návrat z odkazu v e-mailu: pokud e-mail známe (stejné zařízení), přihlásíme automaticky
+      if (auth.isSignInWithEmailLink(a, location.href)) {
+        let known = '';
+        try { known = localStorage.getItem(LINK_EMAIL_KEY) || ''; } catch { /* */ }
+        if (known) await finishLink(known).catch(() => { linkNeedsEmail = true; });
+        else linkNeedsEmail = true;
+      }
       auth.getRedirectResult(a).then((r) => r?.user && ensureProfile(toUser(r.user), pendingNewsletter())).catch(() => {});
       return auth.onAuthStateChanged(a, (u) => cb(u ? toUser(u) : null));
     },
@@ -111,7 +139,31 @@ function firebaseBackend(): Backend {
         throw new Error(humanError(code));
       }
     },
-    async signInEmail() { throw new Error('Přihlásit se jde jen přes Google.'); },
+    async signInEmail() { throw new Error('Přihlásit se jde přes Google nebo odkazem v e-mailu.'); },
+    async sendEmailLink(email, newsletter) {
+      const { a, auth } = await sdk;
+      const url = new URL(location.href);
+      ['apiKey', 'oobCode', 'mode', 'lang', 'continueUrl'].forEach((k) => url.searchParams.delete(k));
+      try {
+        await auth.sendSignInLinkToEmail(a, email, { url: url.origin + url.pathname + url.search, handleCodeInApp: true });
+      } catch (e) {
+        const code = (e as { code?: string }).code || '';
+        if (code === 'auth/invalid-email') throw new Error('Zkontrolujte prosím e-mailovou adresu.');
+        if (code === 'auth/quota-exceeded' || code === 'auth/too-many-requests') throw new Error('Dnes jsme poslali příliš mnoho odkazů. Přihlaste se prosím přes Google, nebo to zkuste později.');
+        throw new Error(humanError(code));
+      }
+      try { localStorage.setItem(LINK_EMAIL_KEY, email); localStorage.setItem(NEWSLETTER_KEY, newsletter ? '1' : '0'); } catch { /* */ }
+    },
+    emailLinkNeedsEmail() { return linkNeedsEmail; },
+    async completeEmailLink(email) {
+      try { await finishLink(email.trim()); }
+      catch (e) {
+        const code = (e as { code?: string }).code || '';
+        if (code === 'auth/invalid-action-code' || code === 'auth/expired-action-code') throw new Error('Odkaz už není platný. Nechte si poslat nový.');
+        if (code === 'auth/invalid-email') throw new Error('Tento e-mail neodpovídá odkazu. Zadejte adresu, na kterou odkaz přišel.');
+        throw new Error(humanError(code));
+      }
+    },
     async signOut() { const { a, auth } = await sdk; await auth.signOut(a); },
     async load(u, preview) {
       const { db, fs } = await sdk;
@@ -161,6 +213,8 @@ function humanError(code: string) {
     case 'auth/quota-exceeded': return 'Příliš mnoho pokusů. Zkuste to prosím za chvíli.';
     case 'auth/unauthorized-domain': return 'Tato doména zatím není ve Firebase povolená (Authentication → Settings → Authorized domains).';
     case 'auth/operation-not-allowed': return 'Tento způsob přihlášení není ve Firebase zapnutý.';
+    case 'auth/invalid-continue-uri':
+    case 'auth/unauthorized-continue-uri': return 'Tato adresa zatím není ve Firebase povolená (Authentication → Settings → Authorized domains).';
     default: return 'Přihlášení se nepodařilo. Zkuste to prosím znovu.';
   }
 }
