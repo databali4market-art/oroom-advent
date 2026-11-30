@@ -96,9 +96,11 @@ export default function App() {
   }, [user, login, openDoor]);
 
   const openGame = useCallback((id: string, fromDay?: number) => {
+    const g = GAMES.find((x) => x.id === id);
+    if (g && g.day > max) { notify(`Tahle hra se odemkne ${g.day}. prosince o půlnoci.`); return; }
     setView({ kind: 'game', id, fromDay });
     setUrl((u) => { u.searchParams.set('hra', id); u.searchParams.delete('den'); });
-  }, []);
+  }, [max, notify]);
 
   const close = useCallback(() => {
     setView(null);

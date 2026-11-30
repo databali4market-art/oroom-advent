@@ -51,7 +51,7 @@ function ResultCard({ room, day, primary, onToast, onAgain }: { room: RoomKey; d
 }
 
 export function RoomQuiz({ day, onToast }: { day: number; onToast: (t: string) => void }) {
-  const w = windowOf(1);
+  const w = windowOf(day);
   const [step, setStep] = useState(-1); // -1 úvod, 0..n-1 otázky, n výsledek
   const [picks, setPicks] = useState<number[]>([]);
   const [sel, setSel] = useState<number | null>(null);
@@ -73,8 +73,7 @@ export function RoomQuiz({ day, onToast }: { day: number; onToast: (t: string) =
     return (
       <div className="qintro">
         <div className="collage" aria-hidden="true">{ROOM_KEYS.map((k) => <img key={k} src={img(k)} alt="" loading="lazy" />)}</div>
-        {day === 1 && <Paras text={w.text} className="lead" />}
-        {day !== 1 && <Paras text="Šest otázek vám prozradí, která destinace OROOM je napsaná přímo pro vás. Odpovídáte spolu. Hádat se o odpověď je povoleno." className="lead" />}
+        <Paras text={w.text} className="lead" />
         <div className="meta"><span>6 otázek</span><span>·</span><span>2 minuty</span><span>·</span><span>pro dva</span></div>
         <ActBtn onClick={start} className="wide">Spustit kvíz</ActBtn>
       </div>

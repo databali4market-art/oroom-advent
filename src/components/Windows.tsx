@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Gamepad2 } from 'lucide-react';
-import { cuba, DATE_DECK_FOR_DAY, DECK_FOR_DAY, envelopes, GAMES, KIND, ROOMS, ROOM_KEYS, STORY_ROOM, windowOf, type RoomKey } from '../content';
+import { cuba, DATE_DECK_FOR_DAY, GUESS_ROUND, DECK_FOR_DAY, envelopes, GAMES, KIND, ROOMS, ROOM_KEYS, STORY_ROOM, windowOf, type RoomKey } from '../content';
 import { BONUS_END, BONUS_START, CODE_12, CODE_800, KV_VOUCHERS_URL, PLAYLIST_URL, RESERVE_URL, VOUCHERS_URL } from '../config';
 import { track } from '../lib/analytics';
 import { ActBtn, CodeBox, img, Kicker, LinkBtn, Paras, pdf, splitStory } from './ui';
@@ -237,7 +237,7 @@ export function GameById({ id, onToast, onOpenGame }: { id: string; onToast: (t:
     case 'roomquiz': return <><Head day={d} /><RoomQuiz day={d} onToast={onToast} /></>;
     case 'cards': return <><Head day={d} /><Paras text={w.text} className="w-text" /><CardGame deckKey={DECK_FOR_DAY[d]} title="Pravda, nebo výzva?" sub="Jen pro vás dva" startLabel={w.cta} day={d} /></>;
     case 'dates': return <><Head day={d} /><Paras text={w.text} className="w-text" /><DateGame deckKey={DATE_DECK_FOR_DAY[d]} startLabel={w.cta} onToast={onToast} /></>;
-    case 'guess': return <><Head day={d} /><Guess round={d === 8 ? 1 : 2} intro={w.text} startLabel={w.cta} onOpenQuiz={() => onOpenGame('kviz')} /></>;
+    case 'guess': return <><Head day={d} /><Guess round={GUESS_ROUND[d]} intro={w.text} startLabel={w.cta} onOpenQuiz={() => onOpenGame('kviz')} /></>;
     case 'mikulas': return <Mikulas day={d} now={0} onToast={onToast} onOpenGame={onOpenGame} />;
     default: return null;
   }
@@ -279,7 +279,7 @@ export function WindowBody(p: WProps) {
     case 'roomquiz': return <><Head day={p.day} /><RoomQuiz day={p.day} onToast={p.onToast} /></>;
     case 'cards': { const w = windowOf(p.day); return <><Head day={p.day} /><Paras text={w.text} className="w-text" /><CardGame deckKey={DECK_FOR_DAY[p.day]} title="Pravda, nebo výzva?" sub="Jen pro vás dva" startLabel={w.cta} day={p.day} /></>; }
     case 'dates': { const w = windowOf(p.day); return <><Head day={p.day} /><Paras text={w.text} className="w-text" /><DateGame deckKey={DATE_DECK_FOR_DAY[p.day]} startLabel={w.cta} onToast={p.onToast} /></>; }
-    case 'guess': { const w = windowOf(p.day); return <><Head day={p.day} /><Guess round={p.day === 8 ? 1 : 2} intro={w.text} startLabel={w.cta} onOpenQuiz={() => p.onOpenGame('kviz')} /></>; }
+    case 'guess': { const w = windowOf(p.day); return <><Head day={p.day} /><Guess round={GUESS_ROUND[p.day]} intro={w.text} startLabel={w.cta} onOpenQuiz={() => p.onOpenGame('kviz')} /></>; }
     default: return null;
   }
 }

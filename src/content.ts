@@ -46,7 +46,7 @@ export const cuba = cubaJson as Record<string, string>;
 
 /** Která okénka jak vypadají (typ obsahu); texty, nadpisy a tlačítka jsou v tabulce. */
 export const KIND: Record<number, Kind> = {
-  1: 'roomquiz', 2: 'cards', 3: 'story', 4: 'flight', 5: 'dates', 6: 'mikulas', 7: 'bonus800', 8: 'guess',
+  1: 'guess', 2: 'cards', 3: 'story', 4: 'flight', 5: 'dates', 6: 'mikulas', 7: 'bonus800', 8: 'roomquiz',
   9: 'tip', 10: 'havana', 11: 'story', 12: 'dates', 13: 'password', 14: 'cards', 15: 'story', 16: 'plain',
   17: 'story', 18: 'envelope', 19: 'dates', 20: 'guess', 21: 'story', 22: 'cards', 23: 'tip', 24: 'finale',
 };
@@ -54,11 +54,14 @@ export const STORY_ROOM: Record<number, RoomKey> = { 3: 'tortuga', 11: 'petersbu
 export const DECK_FOR_DAY: Record<number, string> = { 2: 'PnV 1 romantický', 14: 'PnV 3 odvážnější', 22: 'PnV 4 vánoční' };
 export const DATE_DECK_FOR_DAY: Record<number, string> = { 5: 'Rande víkend', 12: 'Rande 20 minut', 19: 'Rande venku' };
 
+/** Které kolo hry Hádej partnera je v okénku (1. 12. kolo 1, 20. 12. kolo 2). */
+export const GUESS_ROUND: Record<number, 1 | 2> = { 1: 1, 20: 2 };
+
 export const windowOf = (day: number) => windows[day - 1];
 
 /** Samostatně dostupné hry po Vánocích: ?hra=… */
 export const GAMES: { id: string; day: number; title: string; sub: string }[] = [
-  { id: 'kviz', day: 1, title: 'Kam spolu vyrazíte?', sub: 'Kvíz: vaše destinace' },
+  { id: 'kviz', day: 8, title: 'Kam spolu vyrazíte?', sub: 'Kvíz: vaše destinace' },
   { id: 'pnv', day: 2, title: 'Pravda, nebo výzva?', sub: 'Romantický balíček' },
   { id: 'andele-certi', day: 6, title: 'Hodní, nebo zlobiví?', sub: 'Andělé a čerti' },
   { id: 'pnv-odvazny', day: 14, title: 'Už jste se rozehřáli?', sub: 'Odvážnější balíček' },
@@ -66,6 +69,6 @@ export const GAMES: { id: string; day: number; title: string; sub: string }[] = 
   { id: 'rande-vikend', day: 5, title: 'Dnes večer? Nechte to na nás.', sub: 'Generátor rande: víkend' },
   { id: 'rande-20', day: 12, title: 'Rande za 20 minut', sub: 'Generátor rande' },
   { id: 'rande-venku', day: 19, title: 'Rande venku', sub: 'Generátor rande' },
-  { id: 'znate-1', day: 8, title: 'Jak dobře se znáte?', sub: 'Kolo 1' },
+  { id: 'znate-1', day: 1, title: 'Jak dobře se znáte?', sub: 'Kolo 1' },
   { id: 'znate-2', day: 20, title: 'Jak dobře se znáte? Kolo 2', sub: 'Kolo 2' },
 ];
