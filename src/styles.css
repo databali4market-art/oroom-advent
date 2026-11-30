@@ -359,3 +359,14 @@ input[type=email] { width: 100%; padding: 12px 14px; border-radius: 12px; border
 .codebox-hint { flex-basis: 100%; font-size: 12px; color: var(--yellow); }
 /* na dotykovém displeji se hover nepoužívá (po klepnutí by zůstal „zalepený“) */
 @media (hover: none) { .gamelist button:hover, .services a:hover, .chip:hover { transform: none; } .tile:hover:not(.locked) { transform: none; } }
+
+/* ---------- zásady ochrany osobních údajů (/?zasady) ---------- */
+.policy { min-height: 100vh; padding-block: 40px; }
+.policy-card { max-width: 780px; margin: 0 auto; background: linear-gradient(170deg, #3a1432, #2c0d25 60%); border: 1px solid var(--line); border-radius: 20px; padding: 32px; display: grid; gap: 14px; }
+.policy-card h1 { font-size: 26px; font-weight: 500; line-height: 1.25; margin-top: 10px; }
+.policy-card h2 { font-size: 17px; color: var(--gold-light); margin-top: 14px; }
+.policy-card p, .policy-card li { font-size: 15px; color: var(--soft); line-height: 1.65; font-weight: 300; }
+.policy-card ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.policy-card a { color: var(--cream); } .policy-card b { color: var(--cream); font-weight: 600; }
+.policy-back { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-light) !important; text-decoration: none; }
+@media (max-width: 560px) { .policy-card { padding: 22px 16px; } }

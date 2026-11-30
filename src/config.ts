@@ -49,7 +49,15 @@ export const NEWSLETTER_CONSENT = {
 
 export const SHOP = 'https://www.brno.oroom.cz/';
 export const VOUCHERS_URL = SHOP + 'vouchers';
-export const PRIVACY_URL = SHOP + 'privacy-policy';
+/** Obecné zásady OROOM a zásady tohoto kalendáře (stránka /?zasady) */
+export const PRIVACY_GENERAL_URL = SHOP + 'privacy-policy';
+export const PRIVACY_URL = '?zasady';
+export const OPERATOR = {
+  name: 'Accommodation Žižkova s.r.o.',
+  address: 'Žižkova 1995/64, Brno-Žabovřesky',
+  ico: '08745641',
+  dic: 'CZ08745641',
+};
 export const RESERVE_URL = SHOP; // rezervace se dělá na stránce pokoje
 export const CONTACT = { email: 'brno@oroom.cz', phone: '+420 603 476 790' };
 

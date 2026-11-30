@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Eye, Gift, LogIn, Share2, Snowflake, Send, Ticket, HelpCircle, DoorOpen } from 'lucide-react';
 import { GAMES, windowOf } from './content';
-import { CONTACT, NAHLED_BUILD, PREVIEW_KEY, PRIVACY_URL, SHOP, SITE_URL, VOUCHERS_URL } from './config';
+import { CONTACT, NAHLED_BUILD, OPERATOR, PREVIEW_KEY, PRIVACY_URL, SHOP, SITE_URL, VOUCHERS_URL } from './config';
 import { availableDay, plural } from './lib/time';
 import { backend } from './backend';
 import type { Progress, User } from './types';
@@ -249,13 +249,13 @@ export default function App() {
             <a href={VOUCHERS_URL} target="_blank" rel="noopener">Poukazy ↗</a>
             <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
             <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}>{CONTACT.phone}</a>
-            <a href={PRIVACY_URL} target="_blank" rel="noopener">Ochrana osobních údajů ↗</a>
+            <a href={PRIVACY_URL}>Ochrana osobních údajů</a>
           </div>
           <div id="soukromi" className="privacy">
             <h3>Soukromí</h3>
-            <p>Pro přihlášení a ukládání postupu používáme službu Firebase (Google). Ukládáme váš e-mail a jméno z účtu Google, která okénka jste otevřeli a zda chcete dostávat novinky (včetně data a znění souhlasu). Odpovědi z kvízů a her se nikam neukládají ani neodesílají. E-mailem s novinkami vás oslovíme jen se souhlasem, který můžete kdykoli odvolat v sekci Moje okénka. S vaším souhlasem měříme souhrnnou návštěvnost (otevřená okénka, dokončené kvízy). Více v <a href={PRIVACY_URL} target="_blank" rel="noopener">zásadách ochrany osobních údajů</a>.</p>
+            <p>Pro přihlášení a ukládání postupu používáme službu Firebase (Google). Ukládáme váš e-mail a jméno z účtu Google, která okénka jste otevřeli a zda chcete dostávat novinky (včetně data a znění souhlasu). Odpovědi z kvízů a her se nikam neukládají ani neodesílají. E-mailem s novinkami vás oslovíme jen se souhlasem, který můžete kdykoli odvolat v sekci Moje okénka. S vaším souhlasem měříme souhrnnou návštěvnost (otevřená okénka, dokončené kvízy). Více v <a href={PRIVACY_URL}>zásadách ochrany osobních údajů</a>.</p>
           </div>
-          <small>© 2026 OROOM Brno · Okénka se odemykají o půlnoci (Europe/Prague)</small>
+          <small>© 2026 OROOM Brno · Provozovatel: {OPERATOR.name}, {OPERATOR.address}, IČ {OPERATOR.ico} · Okénka se odemykají o půlnoci (Europe/Prague)</small>
         </div>
       </footer>
 
