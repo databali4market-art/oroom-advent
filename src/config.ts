@@ -20,7 +20,9 @@ export const KV_VOUCHERS_URL = '';
 /** Firebase projekt oroom-advent (hodnoty nejsou tajné). */
 export const FIREBASE = {
   apiKey: 'AIzaSyD_BykRR11TQqY5UnxzD3JNTO4780Tysd4',
-  authDomain: 'oroom-advent.firebaseapp.com',
+  // Na ostré doméně běží přihlašovací stránka Firebase (/__/auth) přímo na advent.oroom.cz (Firebase Hosting),
+  // takže přihlášení funguje i v Safari / na iPhonu. Jinde (testovací web, localhost) přes firebaseapp.com.
+  authDomain: typeof location !== 'undefined' && location.hostname === 'advent.oroom.cz' ? 'advent.oroom.cz' : 'oroom-advent.firebaseapp.com',
   projectId: 'oroom-advent',
   storageBucket: 'oroom-advent.firebasestorage.app',
   messagingSenderId: '924300012124',
