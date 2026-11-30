@@ -12,7 +12,9 @@ import { Logo } from './Decor';
 
 function toCsv(header: string[], rows: (string | number | boolean)[][]) {
   const cell = (v: string | number | boolean) => {
-    const s = typeof v === 'boolean' ? (v ? 'ano' : 'ne') : String(v);
+    let s = typeof v === 'boolean' ? (v ? 'ano' : 'ne') : String(v);
+    // ochrana proti vzorcům v Excelu (jméno z účtu Google může začínat = + - @): apostrof je vypne
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
     return /[";\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   return '﻿' + [header, ...rows].map((r) => r.map(cell).join(';')).join('\r\n');

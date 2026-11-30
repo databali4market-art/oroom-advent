@@ -15,7 +15,10 @@ service cloud.firestore {
     // Profil a postup uživatele: každý čte a zapisuje jen svůj dokument, správce čte všechny.
     match /users/{uid} {
       allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+      // Zápis jen s ověřeným e-mailem (Google i přihlášení odkazem ho mají ověřený; účty založené mimo
+      // náš formulář přes heslo ho nemají, takže se jejich adresy do seznamu s „souhlasem“ nedostanou).
       allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.auth.token.email_verified == true
         && request.resource.data.keys().hasOnly(['email', 'name', 'newsletter', 'newsletterAt', 'newsletterConsent',
              'newsletterRevokedAt', 'newsletterAsked', 'createdAt', 'lastSeenAt', 'opened', 'openedPreview'])
         && request.resource.data.email == request.auth.token.email.lower()
