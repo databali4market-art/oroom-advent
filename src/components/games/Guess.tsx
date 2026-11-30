@@ -11,7 +11,7 @@ type Phase = 'intro' | 'answer' | 'pass' | 'guess' | 'feedback' | 'swap' | 'scor
  * Hádej partnera: jeden telefon, dva hráči. V první půlce odpovídá hráč 1 a hádá hráč 2,
  * ve druhé se role prohodí. Odpovědi zůstávají jen v paměti stránky (nikam se neposílají).
  */
-export function Guess({ round, intro, startLabel, onOpenQuiz }: { round: 1 | 2; intro: string; startLabel: string; onOpenQuiz: () => void }) {
+export function Guess({ round, intro, startLabel, onOpenQuiz }: { round: 1 | 2; intro: string; startLabel: string; onOpenQuiz?: () => void }) {
   const qs = guess[String(round) as '1' | '2'];
   const n = qs.length;
   const [phase, setPhase] = useState<Phase>('intro');
@@ -73,7 +73,7 @@ export function Guess({ round, intro, startLabel, onOpenQuiz }: { round: 1 | 2; 
           <div><b>{scores[1]}</b><span>/{n}</span><small>Hráč 2 uhodl</small></div>
         </div>
         <p className="gs-msg acc">{msg}</p>
-        <ActBtn onClick={onOpenQuiz} className="wide">Kam spolu vyrazíte? Kvíz</ActBtn>
+        {onOpenQuiz && <ActBtn onClick={onOpenQuiz} className="wide">Kam spolu vyrazíte? Kvíz</ActBtn>}
         <button className="again" onClick={() => setPhase('intro')}>Hrát znovu</button>
       </div>
     );
