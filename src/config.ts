@@ -43,8 +43,8 @@ export const ADMIN_EMAILS: string[] = ['databali4market@gmail.com'];
  * Když text změníte, zvyšte verzi.
  */
 export const NEWSLETTER_CONSENT = {
-  version: 'v1-2026-11',
-  text: 'Chci dostávat e-mailem novinky a nabídky OROOM Brno. Souhlas mohu kdykoli odvolat.',
+  version: 'v2-2026-11',
+  text: 'Chci dostávat e-mailem to, co jinde nezveřejňujete. Tipy na večery pro dva, nové příběhy a nabídky poukazů. Souhlas můžete kdykoli odvolat.',
 };
 
 export const SHOP = 'https://www.brno.oroom.cz/';
