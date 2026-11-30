@@ -18,14 +18,26 @@ import { GameById, WindowBody } from './components/Windows';
 const EVE = Date.parse('2026-12-24T00:00:00+01:00');
 const SS = 'oroom-';
 
+/** Posun hodin pro testování (?cas=…&klic=…); drží se jen v tomto okně prohlížeče. */
+let clockOffset = 0;
+const clock = () => Date.now() + clockOffset;
+
 function readPreview(): boolean {
   try {
     const url = new URL(location.href);
     const q = url.searchParams.get('nahled');
     if (q !== null) {
       if (q === PREVIEW_KEY) sessionStorage.setItem(SS + 'nahled', '1'); else sessionStorage.removeItem(SS + 'nahled');
-      url.searchParams.delete('nahled'); history.replaceState(null, '', url);
+      url.searchParams.delete('nahled');
     }
+    const c = url.searchParams.get('cas');
+    if (c !== null) {
+      if (c === 'off') sessionStorage.removeItem(SS + 'cas');
+      else if (url.searchParams.get('klic') === PREVIEW_KEY && !isNaN(Date.parse(c))) sessionStorage.setItem(SS + 'cas', String(Date.parse(c) - Date.now()));
+      url.searchParams.delete('cas'); url.searchParams.delete('klic');
+    }
+    if (q !== null || c !== null) history.replaceState(null, '', url);
+    clockOffset = Number(sessionStorage.getItem(SS + 'cas')) || 0;
     return sessionStorage.getItem(SS + 'nahled') === '1';
   } catch { return false; }
 }
@@ -33,8 +45,8 @@ function readPreview(): boolean {
 type View = { kind: 'day'; day: number } | { kind: 'game'; id: string; fromDay?: number };
 
 export default function App() {
-  const [preview, setPreview] = useState(() => NAHLED_BUILD || readPreview());
-  const [now, setNow] = useState(() => Date.now());
+  const [preview, setPreview] = useState(() => { const rp = readPreview(); return NAHLED_BUILD || rp; });
+  const [now, setNow] = useState(clock);
   const today = availableDay(now);
   const max = preview ? 24 : today;
   const [user, setUser] = useState<User | null>(null);
@@ -48,7 +60,7 @@ export default function App() {
   const [burst, setBurst] = useState(0);
   const toastTimer = useRef<ReturnType<typeof setTimeout>>();
 
-  useEffect(() => { const id = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(id); }, []);
+  useEffect(() => { const id = setInterval(() => setNow(clock()), 1000); return () => clearInterval(id); }, []);
   useEffect(() => {
     let off: (() => void) | undefined;
     backend.watch((u) => { setUser(u); setAuthReady(true); }).then((f) => { off = f; });
@@ -134,6 +146,12 @@ export default function App() {
 
   return (
     <>
+      {clockOffset !== 0 && (
+        <div className="preview-bar">
+          <Eye size={15} /> Testovací čas: {new Date(now).toLocaleString('cs-CZ', { timeZone: 'Europe/Prague' })} (Praha)
+          <button onClick={() => { try { sessionStorage.removeItem(SS + 'cas'); } catch { /* */ } location.reload(); }}>Skutečný čas</button>
+        </div>
+      )}
       {preview && (
         <div className="preview-bar">
           <Eye size={15} /> {NAHLED_BUILD ? 'Náhled ke kontrole – vše odemčené, bez přihlášení' : 'Náhled: všechna okénka odemčená'}
